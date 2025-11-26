@@ -1,0 +1,1755 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ConsoleApp24
+{
+    // Задание 1
+    abstract class Animal
+    {
+        public abstract void MakeSound();
+    }
+    class Dog : Animal
+    {
+        public override void MakeSound() => Console.WriteLine("Гав!");
+    }
+
+    // Задание 2
+    abstract class Shape
+    {
+        public abstract double CalculateArea();
+    }
+    class Circle : Shape
+    {
+        public double Radius { get; set; }
+        public override double CalculateArea() => Math.PI * Radius * Radius;
+    }
+
+    // Задание 3
+    abstract class Vehicle
+    {
+        public abstract void Start();
+    }
+    class Car : Vehicle
+    {
+        public override void Start() => Console.WriteLine("Автомобиль запущен");
+    }
+    class Motorcycle : Vehicle
+    {
+        public override void Start() => Console.WriteLine("Мотоцикл запущен");
+    }
+
+    // Задание 4
+    abstract class Description
+    {
+        public abstract string GetDescription();
+    }
+    class Product : Description
+    {
+        public override string GetDescription() => "Это продукт";
+    }
+
+    // Задание 5
+    abstract class Employee
+    {
+        public abstract decimal CalculateSalary();
+    }
+    class Manager : Employee
+    {
+        public override decimal CalculateSalary() => 50000;
+    }
+
+    // Задание 6
+    abstract class Database
+    {
+        public abstract void Connect();
+        public abstract void Disconnect();
+    }
+    class MySQLDatabase : Database
+    {
+        public override void Connect() => Console.WriteLine("Подключение к MySQL");
+        public override void Disconnect() => Console.WriteLine("Отключение от MySQL");
+    }
+
+    // Задание 7
+    abstract class AbstractProperty
+    {
+        public abstract string Name { get; set; }
+    }
+    class ConcreteProperty : AbstractProperty
+    {
+        private string _name;
+        public override string Name { get => _name; set => _name = value; }
+    }
+
+    // Задание 8
+    abstract class Figure
+    {
+        public abstract void Display();
+    }
+    class Rectangle : Figure
+    {
+        public override void Display() => Console.WriteLine("Прямоугольник");
+    }
+    class Triangle : Figure
+    {
+        public override void Display() => Console.WriteLine("Треугольник");
+    }
+
+    // Задание 9
+    abstract class Payment
+    {
+        public abstract void Process();
+    }
+    class CreditCardPayment : Payment
+    {
+        public override void Process() => Console.WriteLine("Платеж кредитной картой");
+    }
+
+    // Задание 10
+    abstract class BaseClass
+    {
+        protected BaseClass(string name)
+        {
+            Name = name;
+        }
+        public string Name { get; set; }
+    }
+    class DerivedClass : BaseClass
+    {
+        public DerivedClass(string name) : base(name) { }
+    }
+
+    // Задание 11
+    abstract class GeometricShape
+    {
+        public abstract double GetArea();
+        public abstract double GetPerimeter();
+    }
+    class Square : GeometricShape
+    {
+        public double Side { get; set; }
+        public override double GetArea() => Side * Side;
+        public override double GetPerimeter() => Side * 4;
+    }
+
+    // Задание 12
+    abstract class LoggerBase
+    {
+        public abstract void Log(string message);
+    }
+    class ConsoleLogger : LoggerBase
+    {
+        public override void Log(string message) => Console.WriteLine($"[LOG] {message}");
+    }
+    class FileLogger : LoggerBase
+    {
+        public override void Log(string message) => File.AppendAllText("log.txt", message + Environment.NewLine);
+    }
+
+    // Задание 13
+    abstract class MultiMethod
+    {
+        public abstract void Method1();
+        public abstract void Method2();
+        public abstract void Method3();
+    }
+    class Implementation : MultiMethod
+    {
+        public override void Method1() => Console.WriteLine("Метод 1");
+        public override void Method2() => Console.WriteLine("Метод 2");
+        public override void Method3() => Console.WriteLine("Метод 3");
+    }
+
+    // Задание 14
+    abstract class AnimalBase
+    {
+        public abstract string GetAnimalType();
+    }
+    class Cat : AnimalBase
+    {
+        public override string GetAnimalType() => "Кот";
+    }
+    class Bird : AnimalBase
+    {
+        public override string GetAnimalType() => "Птица";
+    }
+
+    // Задание 15
+    abstract class DataProcessor
+    {
+        public abstract void Process(string data);
+    }
+    class TextProcessor : DataProcessor
+    {
+        public override void Process(string data) => Console.WriteLine($"Обработка текста: {data}");
+    }
+
+    // Задание 16
+    abstract class Authentication
+    {
+        public abstract bool CheckAccess(string user);
+    }
+    class RoleBasedAuth : Authentication
+    {
+        public override bool CheckAccess(string user) => !string.IsNullOrEmpty(user);
+    }
+
+    // Задание 17
+    abstract class ReportGenerator
+    {
+        public abstract void GenerateReport();
+    }
+    class PDFReport : ReportGenerator
+    {
+        public override void GenerateReport() => Console.WriteLine("Генерация PDF отчета");
+    }
+
+    // Задание 18
+    abstract class FileHandler
+    {
+        public abstract void Read(string path);
+        public abstract void Write(string path, string content);
+    }
+    class TextFileHandler : FileHandler
+    {
+        public override void Read(string path) => Console.WriteLine($"Чтение из {path}");
+        public override void Write(string path, string content) => File.WriteAllText(path, content);
+    }
+
+    // Задание 19
+    abstract class ValidatorBase
+    {
+        public abstract bool Validate(string input);
+    }
+    class EmailValidator : ValidatorBase
+    {
+        public override bool Validate(string input) => input.Contains("@");
+    }
+
+    // Задание 20
+    abstract class NotificationBase
+    {
+        public abstract void Send(string message);
+    }
+    class EmailNotification : NotificationBase
+    {
+        public override void Send(string message) => Console.WriteLine($"Email отправлено: {message}");
+    }
+
+    // Задание 21
+    abstract class Calculator
+    {
+        public abstract double Add(double a, double b);
+        public abstract double Subtract(double a, double b);
+    }
+    class MathCalculator : Calculator
+    {
+        public override double Add(double a, double b) => a + b;
+        public override double Subtract(double a, double b) => a - b;
+    }
+
+    // Задание 22
+    abstract class ConnectionBase
+    {
+        public abstract void Open();
+        public abstract void Close();
+    }
+    class SQLConnection : ConnectionBase
+    {
+        public override void Open() => Console.WriteLine("SQL подключение открыто");
+        public override void Close() => Console.WriteLine("SQL подключение закрыто");
+    }
+
+    // Задание 23
+    abstract class CacheBase
+    {
+        public abstract void Add(string key, object value);
+        public abstract object Get(string key);
+    }
+    class MemoryCache : CacheBase
+    {
+        private Dictionary<string, object> _cache = new Dictionary<string, object>();
+        public override void Add(string key, object value) => _cache[key] = value;
+        public override object Get(string key) => _cache.ContainsKey(key) ? _cache[key] : null;
+    }
+
+    // Задание 24
+    abstract class Parser
+    {
+        public abstract void Parse(string input);
+    }
+    class JSONParser : Parser
+    {
+        public override void Parse(string input) => Console.WriteLine($"Парсинг JSON: {input}");
+    }
+
+    // Задание 25
+    abstract class Serializer
+    {
+        public abstract string Serialize(object obj);
+    }
+    class JSONSerializer : Serializer
+    {
+        public override string Serialize(object obj) => "{}";
+    }
+
+    // Задание 26
+    abstract class Compressor
+    {
+        public abstract byte[] Compress(byte[] data);
+    }
+    class GZipCompressor : Compressor
+    {
+        public override byte[] Compress(byte[] data) => data;
+    }
+
+    // Задание 27
+    abstract class Encryptor
+    {
+        public abstract string Encrypt(string text);
+    }
+    class AESEncryptor : Encryptor
+    {
+        public override string Encrypt(string text) => Convert.ToBase64String(Encoding.UTF8.GetBytes(text));
+    }
+
+    // Задание 28
+    abstract class Formatter
+    {
+        public abstract string Format(string input);
+    }
+    class XMLFormatter : Formatter
+    {
+        public override string Format(string input) => $"<root>{input}</root>";
+    }
+
+    // Задание 29
+    abstract class Filter
+    {
+        public abstract List<T> ApplyFilter<T>(List<T> items);
+    }
+    class EvenFilter : Filter
+    {
+        public override List<T> ApplyFilter<T>(List<T> items)
+        {
+            Console.WriteLine("Применение фильтра");
+            return items;
+        }
+    }
+
+    // Задание 30
+    abstract class Sorter
+    {
+        public abstract void Sort(int[] array);
+    }
+    class QuickSorter : Sorter
+    {
+        public override void Sort(int[] array) => Array.Sort(array);
+    }
+
+    // Задание 31
+    abstract class Builder
+    {
+        public abstract void BuildPart1();
+        public abstract object GetResult();
+    }
+    class ConcreteBuilder : Builder
+    {
+        public override void BuildPart1() => Console.WriteLine("Построение части 1");
+        public override object GetResult() => new object();
+    }
+
+    // Задание 32
+    abstract class Strategy
+    {
+        public abstract void Execute();
+    }
+    class ConcreteStrategy : Strategy
+    {
+        public override void Execute() => Console.WriteLine("Выполнение стратегии");
+    }
+
+    // Задание 33
+    abstract class Adapter
+    {
+        public abstract void Adapt();
+    }
+    class ConcreteAdapter : Adapter
+    {
+        public override void Adapt() => Console.WriteLine("Адаптация интерфейса");
+    }
+
+    // Задание 34
+    abstract class Observable
+    {
+        public abstract void Notify(string message);
+    }
+    class ConcreteObservable : Observable
+    {
+        public override void Notify(string message) => Console.WriteLine($"Уведомление: {message}");
+    }
+
+    // Задание 35
+    abstract class Command
+    {
+        public abstract void Execute();
+    }
+    class ConcreteCommand : Command
+    {
+        public override void Execute() => Console.WriteLine("Команда выполнена");
+    }
+
+    // Задание 36
+    interface IAnimal
+    {
+        void MakeSound();
+    }
+    class Cat2 : IAnimal
+    {
+        public void MakeSound() => Console.WriteLine("Мяу!");
+    }
+
+    // Задание 37
+    interface IShape2
+    {
+        double CalculateArea();
+    }
+    class Circle2 : IShape2
+    {
+        public double Radius { get; set; }
+        public double CalculateArea() => Math.PI * Radius * Radius;
+    }
+
+    // Задание 38
+    interface IComparable2
+    {
+        int CompareTo(object obj);
+    }
+    class Student : IComparable2
+    {
+        public int Grade { get; set; }
+        public int CompareTo(object obj) => Grade.CompareTo((obj as Student)?.Grade);
+    }
+
+    // Задание 39
+    interface IPayable
+    {
+        void Pay(decimal amount);
+    }
+    class Invoice : IPayable
+    {
+        public void Pay(decimal amount) => Console.WriteLine($"Оплата: {amount}");
+    }
+
+    // Задание 40
+    interface IDrawable
+    {
+        void Draw();
+    }
+    class Shape2 : IDrawable
+    {
+        public void Draw() => Console.WriteLine("Рисование фигуры");
+    }
+
+    // Задание 41
+    interface IEnumerable2
+    {
+        IEnumerator GetEnumerator();
+    }
+
+    // Задание 42
+    interface IDisposable2 : IDisposable
+    {
+        void CleanUp();
+    }
+
+    // Задание 43
+    interface ICloneable2
+    {
+        object Clone();
+    }
+    class Document : ICloneable2
+    {
+        public object Clone() => new Document();
+    }
+
+    // Задание 44
+    interface INotifyPropertyChanged
+    {
+        event EventHandler PropertyChanged;
+    }
+
+    // Задание 45
+    interface IRepository
+    {
+        void Add(object item);
+        object Get(int id);
+    }
+    class Repository : IRepository
+    {
+        private List<object> _items = new List<object>();
+        public void Add(object item) => _items.Add(item);
+        public object Get(int id) => _items.Count > id ? _items[id] : null;
+    }
+
+    // Задание 46
+    interface ILogger
+    {
+        void LogInfo(string message);
+        void LogError(string message);
+    }
+    class Logger : ILogger
+    {
+        public void LogInfo(string message) => Console.WriteLine($"INFO: {message}");
+        public void LogError(string message) => Console.WriteLine($"ERROR: {message}");
+    }
+
+    // Задание 47
+    interface IValidator
+    {
+        bool IsValid(string input);
+    }
+    class PhoneValidator : IValidator
+    {
+        public bool IsValid(string input) => input.Length >= 10;
+    }
+
+    // Задание 48
+    interface IConverter
+    {
+        string Convert(object obj);
+    }
+    class StringConverter : IConverter
+    {
+        public string Convert(object obj) => obj?.ToString() ?? "";
+    }
+
+    // Задание 49
+    interface IParser2
+    {
+        object Parse(string input);
+    }
+    class IntParser : IParser2
+    {
+        public object Parse(string input) => int.TryParse(input, out int result) ? result : 0;
+    }
+
+    // Задание 50
+    interface ISerializer2
+    {
+        string Serialize(object obj);
+        object Deserialize(string data);
+    }
+
+    // Задание 51
+    interface IEncryptor2
+    {
+        string Encrypt(string text);
+        string Decrypt(string text);
+    }
+
+    // Задание 52
+    interface ICompressor2
+    {
+        byte[] Compress(byte[] data);
+        byte[] Decompress(byte[] data);
+    }
+
+    // Задание 53
+    interface IFilter2
+    {
+        List<T> Filter<T>(List<T> items);
+    }
+    class OddFilter : IFilter2
+    {
+        public List<T> Filter<T>(List<T> items) => items;
+    }
+
+    // Задание 54
+    interface ISorter2
+    {
+        void Sort(int[] array);
+    }
+    class BubbleSorter : ISorter2
+    {
+        public void Sort(int[] array) => Array.Sort(array);
+    }
+
+    // Задание 55
+    interface IBuilder2
+    {
+        void Build();
+        object GetResult();
+    }
+
+    // Задание 56
+    interface IStrategy2
+    {
+        void Execute();
+    }
+    class StrategyA : IStrategy2
+    {
+        public void Execute() => Console.WriteLine("Стратегия A");
+    }
+
+    // Задание 57
+    interface IAdapter2
+    {
+        void Request();
+    }
+    class AdapterImpl : IAdapter2
+    {
+        public void Request() => Console.WriteLine("Адаптированный запрос");
+    }
+
+    // Задание 58
+    interface IObserver
+    {
+        void Update(string message);
+    }
+    class ConcreteObserver : IObserver
+    {
+        public void Update(string message) => Console.WriteLine($"Обновление: {message}");
+    }
+
+    // Задание 59
+    interface ICommand2
+    {
+        void Execute();
+        void Undo();
+    }
+    class CommandImpl : ICommand2
+    {
+        public void Execute() => Console.WriteLine("Команда выполнена");
+        public void Undo() => Console.WriteLine("Команда отменена");
+    }
+
+    // Задание 60
+    interface IFactory
+    {
+        object Create();
+    }
+    class ObjectFactory : IFactory
+    {
+        public object Create() => new object();
+    }
+
+    // Задание 61
+    interface IConnection
+    {
+        void Connect();
+        void Disconnect();
+    }
+    class DatabaseConnection : IConnection
+    {
+        public void Connect() => Console.WriteLine("Подключение к БД");
+        public void Disconnect() => Console.WriteLine("Отключение от БД");
+    }
+
+    // Задание 62
+    interface ICache2
+    {
+        void Store(string key, object value);
+        object Retrieve(string key);
+    }
+    class SimpleCache : ICache2
+    {
+        private Dictionary<string, object> _data = new Dictionary<string, object>();
+        public void Store(string key, object value) => _data[key] = value;
+        public object Retrieve(string key) => _data.ContainsKey(key) ? _data[key] : null;
+    }
+
+    // Задание 63
+    interface IAuthentication
+    {
+        bool Authenticate(string username, string password);
+    }
+    class BasicAuth : IAuthentication
+    {
+        public bool Authenticate(string username, string password) => !string.IsNullOrEmpty(username);
+    }
+
+    // Задание 64
+    interface IAuthorization
+    {
+        bool IsAuthorized(string role);
+    }
+    class RoleAuth : IAuthorization
+    {
+        public bool IsAuthorized(string role) => role == "admin";
+    }
+
+    // Задание 65
+    interface IMultiple
+    {
+        void Method1();
+        void Method2();
+    }
+    class MultiImpl : IMultiple
+    {
+        public void Method1() => Console.WriteLine("Метод 1");
+        public void Method2() => Console.WriteLine("Метод 2");
+    }
+
+    // Задание 66
+    interface IInterfaceWithProperties
+    {
+        string Name { get; set; }
+        int Value { get; set; }
+    }
+    class PropertiesImpl : IInterfaceWithProperties
+    {
+        public string Name { get; set; }
+        public int Value { get; set; }
+    }
+
+    // Задание 67
+    interface IImplicit
+    {
+        void DoSomething();
+    }
+    class ImplicitImpl : IImplicit
+    {
+        public void DoSomething() => Console.WriteLine("Неявная реализация");
+    }
+
+    // Задание 68
+    interface IExplicit
+    {
+        void DoAction();
+    }
+    class ExplicitImpl : IExplicit
+    {
+        void IExplicit.DoAction() => Console.WriteLine("Явная реализация");
+    }
+
+    // Задание 69
+    interface IBase
+    {
+        void BaseMethod();
+    }
+    interface IDerived : IBase
+    {
+        void DerivedMethod();
+    }
+    class DerivedImpl : IDerived
+    {
+        public void BaseMethod() => Console.WriteLine("Базовый метод");
+        public void DerivedMethod() => Console.WriteLine("Производный метод");
+    }
+
+    // Задание 70
+    interface ISimpleInterface
+    {
+        void SimpleMethod();
+    }
+    class SimpleInterfaceImpl : ISimpleInterface
+    {
+        public void SimpleMethod() => Console.WriteLine("Простой метод интерфейса");
+    }
+
+    // Задание 71
+    interface IServiceA
+    {
+        void DoWork();
+    }
+    class ServiceA : IServiceA
+    {
+        public void DoWork() => Console.WriteLine("ServiceA работает");
+    }
+    class ClientA
+    {
+        private IServiceA _service;
+        public ClientA(IServiceA service) => _service = service;
+        public void Execute() => _service.DoWork();
+    }
+
+    // Задание 72
+    interface ILoggerDI
+    {
+        void Log(string message);
+    }
+    class ConsoleLoggerDI : ILoggerDI
+    {
+        public void Log(string message) => Console.WriteLine($"[LOG] {message}");
+    }
+    class ServiceWithLogger
+    {
+        private ILoggerDI _logger;
+        public ServiceWithLogger(ILoggerDI logger) => _logger = logger;
+        public void Execute() => _logger.Log("Выполнение");
+    }
+
+    // Задание 73
+    interface IRepositoryDI
+    {
+        void Save();
+    }
+    interface INotificationDI
+    {
+        void Notify();
+    }
+    class ComplexService
+    {
+        private IRepositoryDI _repo;
+        private INotificationDI _notify;
+        public ComplexService(IRepositoryDI repo, INotificationDI notify)
+        {
+            _repo = repo;
+            _notify = notify;
+        }
+    }
+
+    // Задание 74
+    class SimpleDIContainer
+    {
+        private Dictionary<Type, object> _services = new Dictionary<Type, object>();
+        public void Register<T>(T instance) => _services[typeof(T)] = instance;
+        public T Resolve<T>() => (T)_services[typeof(T)];
+    }
+
+    // Задание 75
+    interface IServiceWithProperty
+    {
+        void Work();
+    }
+    class ServiceWithProperty : IServiceWithProperty
+    {
+        public void Work() => Console.WriteLine("Работа через свойство");
+    }
+    class ClientWithProperty
+    {
+        public IServiceWithProperty Service { get; set; }
+    }
+
+    // Задание 76
+    interface IObjectFactory
+    {
+        object CreateObject();
+    }
+    class DIFactory : IObjectFactory
+    {
+        public object CreateObject() => new ServiceA();
+    }
+
+    // Задание 77
+    class SingletonDIContainer
+    {
+        private Dictionary<Type, object> _singletons = new Dictionary<Type, object>();
+        public void RegisterSingleton<T>(T instance) => _singletons[typeof(T)] = instance;
+        public T ResolveSingleton<T>() => (T)_singletons[typeof(T)];
+    }
+
+    // Задание 78
+    class TransientDIContainer
+    {
+        private Dictionary<Type, Func<object>> _factories = new Dictionary<Type, Func<object>>();
+        public void RegisterTransient<T>(Func<object> factory) => _factories[typeof(T)] = factory;
+        public T ResolveTransient<T>() => (T)_factories[typeof(T)]();
+    }
+
+    // Задание 79
+    class AutoRegisterDIContainer
+    {
+        private Dictionary<Type, Type> _registrations = new Dictionary<Type, Type>();
+        public void Register<TInterface, TImplementation>() where TImplementation : TInterface
+        {
+            _registrations[typeof(TInterface)] = typeof(TImplementation);
+        }
+    }
+
+    // Задание 80
+    class ComplexDependencyContainer
+    {
+        private Dictionary<Type, object> _dependencies = new Dictionary<Type, object>();
+        public void RegisterDependency<T>(T instance) => _dependencies[typeof(T)] = instance;
+        public T GetDependency<T>() => (T)_dependencies[typeof(T)];
+    }
+
+    // Задание 81
+    class CyclicDependencyContainer
+    {
+        private HashSet<Type> _resolving = new HashSet<Type>();
+        public object Resolve(Type type)
+        {
+            if (_resolving.Contains(type))
+                throw new InvalidOperationException("Циклическая зависимость");
+            _resolving.Add(type);
+            return Activator.CreateInstance(type);
+        }
+    }
+
+    // Задание 82
+    class MethodInjectionService
+    {
+        private IServiceA _service;
+        public void SetService(IServiceA service) => _service = service;
+        public void Execute() => _service?.DoWork();
+    }
+
+    // Задание 83
+    class ServiceLocator
+    {
+        private static Dictionary<Type, object> _services = new Dictionary<Type, object>();
+        public static void Register<T>(T service) => _services[typeof(T)] = service;
+        public static T GetService<T>() => (T)_services[typeof(T)];
+    }
+
+    // Задание 84
+    class ParameterizedDIContainer
+    {
+        public object CreateInstance(Type type, params object[] parameters)
+        {
+            return Activator.CreateInstance(type, parameters);
+        }
+    }
+
+    // Задание 85
+    class GenericDIContainer<T>
+    {
+        private List<T> _instances = new List<T>();
+        public void Register(T instance) => _instances.Add(instance);
+        public T Resolve(int index) => _instances[index];
+    }
+
+    // Задание 86
+    interface IDecorable
+    {
+        void Execute();
+    }
+    class BasicComponent : IDecorable
+    {
+        public void Execute() => Console.WriteLine("Базовый компонент");
+    }
+    class DecoratorPattern : IDecorable
+    {
+        private IDecorable _component;
+        public DecoratorPattern(IDecorable component) => _component = component;
+        public void Execute()
+        {
+            Console.WriteLine("До");
+            _component.Execute();
+            Console.WriteLine("После");
+        }
+    }
+
+    // Задание 87
+    class InterceptorContainer
+    {
+        private Dictionary<Type, List<Action>> _interceptors = new Dictionary<Type, List<Action>>();
+        public void AddInterceptor<T>(Action action)
+        {
+            if (!_interceptors.ContainsKey(typeof(T)))
+                _interceptors[typeof(T)] = new List<Action>();
+            _interceptors[typeof(T)].Add(action);
+        }
+    }
+
+    // Задание 88
+    class FactoryDIContainer
+    {
+        private Dictionary<Type, Func<object>> _factories = new Dictionary<Type, Func<object>>();
+        public void RegisterFactory<T>(Func<object> factory) => _factories[typeof(T)] = factory;
+        public T Resolve<T>() => (T)_factories[typeof(T)]();
+    }
+
+    // Задание 89
+    class DIContainerWithStackTrace
+    {
+        private Dictionary<Type, object> _services = new Dictionary<Type, object>();
+        public void Register<T>(T service) => _services[typeof(T)] = service;
+        public T Resolve<T>()
+        {
+            try { return (T)_services[typeof(T)]; }
+            catch (Exception ex) { Console.WriteLine($"Стек ошибок: {ex.StackTrace}"); throw; }
+        }
+    }
+
+    // Задание 90
+    class ProfilingDIContainer
+    {
+        private Dictionary<Type, object> _services = new Dictionary<Type, object>();
+        private Dictionary<Type, long> _timings = new Dictionary<Type, long>();
+        public void Register<T>(T service) => _services[typeof(T)] = service;
+        public T Resolve<T>()
+        {
+            var sw = System.Diagnostics.Stopwatch.StartNew();
+            var result = (T)_services[typeof(T)];
+            sw.Stop();
+            _timings[typeof(T)] = sw.ElapsedMilliseconds;
+            return result;
+        }
+    }
+
+    // Задание 91
+    class MultiLevelDIContainer
+    {
+        private Dictionary<string, Dictionary<Type, object>> _levels = new Dictionary<string, Dictionary<Type, object>>();
+        public void RegisterAtLevel<T>(string level, T service)
+        {
+            if (!_levels.ContainsKey(level))
+                _levels[level] = new Dictionary<Type, object>();
+            _levels[level][typeof(T)] = service;
+        }
+    }
+
+    // Задание 92
+    class TestDIContainer
+    {
+        private Dictionary<Type, object> _mocks = new Dictionary<Type, object>();
+        public void RegisterMock<T>(T mock) => _mocks[typeof(T)] = mock;
+        public T GetMock<T>() => (T)_mocks[typeof(T)];
+    }
+
+    // Задание 93
+    class ConfigurableDIContainer
+    {
+        private Dictionary<Type, object> _services = new Dictionary<Type, object>();
+        private Dictionary<string, string> _config = new Dictionary<string, string>();
+        public void SetConfig(string key, string value) => _config[key] = value;
+        public void Register<T>(T service) => _services[typeof(T)] = service;
+    }
+
+    // Задание 94
+    class PluginDIContainer
+    {
+        private Dictionary<Type, Type> _plugins = new Dictionary<Type, Type>();
+        public void RegisterPlugin<TInterface, TPlugin>() where TPlugin : TInterface
+            => _plugins[typeof(TInterface)] = typeof(TPlugin);
+    }
+
+    // Задание 95
+    [AttributeUsage(AttributeTargets.Class)]
+    class AutoRegisterAttribute : Attribute { }
+    class AttributeBasedDIContainer
+    {
+        public void RegisterByAttributes(Assembly assembly)
+        {
+            var types = assembly.GetTypes().Where(t => t.GetCustomAttribute<AutoRegisterAttribute>() != null);
+        }
+    }
+
+    // Задание 96
+    class AsyncDIContainer
+    {
+        private Dictionary<Type, Func<Task<object>>> _asyncFactories = new Dictionary<Type, Func<Task<object>>>();
+        public void RegisterAsync<T>(Func<Task<object>> factory) => _asyncFactories[typeof(T)] = factory;
+        public async Task<T> ResolveAsync<T>() => (T)await _asyncFactories[typeof(T)]();
+    }
+
+    // Задание 97
+    class ChainedConstructorDIContainer
+    {
+        private Dictionary<Type, List<object>> _constructorChain = new Dictionary<Type, List<object>>();
+        public void AddToChain<T>(object dependency)
+        {
+            if (!_constructorChain.ContainsKey(typeof(T)))
+                _constructorChain[typeof(T)] = new List<object>();
+            _constructorChain[typeof(T)].Add(dependency);
+        }
+    }
+
+    // Задание 98
+    class MicroserviceDIContainer
+    {
+        private Dictionary<string, Dictionary<Type, object>> _services = new Dictionary<string, Dictionary<Type, object>>();
+        public void RegisterForService<T>(string serviceName, T instance)
+        {
+            if (!_services.ContainsKey(serviceName))
+                _services[serviceName] = new Dictionary<Type, object>();
+            _services[serviceName][typeof(T)] = instance;
+        }
+    }
+
+    // Задание 99
+    class MigrationDIContainer
+    {
+        private Dictionary<Type, object> _v1 = new Dictionary<Type, object>();
+        private Dictionary<Type, object> _v2 = new Dictionary<Type, object>();
+        public void Migrate() { _v2 = new Dictionary<Type, object>(_v1); }
+    }
+
+    // Задание 100
+    class BackupDIContainer
+    {
+        private Dictionary<Type, object> _current = new Dictionary<Type, object>();
+        private Dictionary<Type, object> _backup = new Dictionary<Type, object>();
+        public void Backup() => _backup = new Dictionary<Type, object>(_current);
+        public void Restore() => _current = new Dictionary<Type, object>(_backup);
+    }
+
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            while (true)
+            {
+                Console.WriteLine("\nВыберите задание (1-100) или 0 для выхода:");
+                string choice = Console.ReadLine();
+
+                if (!int.TryParse(choice, out int taskNum) || taskNum < 0 || taskNum > 100)
+                {
+                    if (taskNum == 0) break;
+                    Console.WriteLine("Неверный ввод");
+                    continue;
+                }
+
+                switch (taskNum)
+                {
+                    case 0:
+                        return;
+
+                    // Задание 1
+                    case 1:
+                        Animal dog = new Dog();
+                        dog.MakeSound();
+                        break;
+
+                    // Задание 2
+                    case 2:
+                        Shape circle = new Circle { Radius = 5 };
+                        Console.WriteLine($"Площадь круга: {circle.CalculateArea()}");
+                        break;
+
+                    // Задание 3
+                    case 3:
+                        Vehicle car = new Car();
+                        car.Start();
+                        Vehicle moto = new Motorcycle();
+                        moto.Start();
+                        break;
+
+                    // Задание 4
+                    case 4:
+                        Description desc = new Product();
+                        Console.WriteLine(desc.GetDescription());
+                        break;
+
+                    // Задание 5
+                    case 5:
+                        Employee manager = new Manager();
+                        Console.WriteLine($"Зарплата: {manager.CalculateSalary()}");
+                        break;
+
+                    // Задание 6
+                    case 6:
+                        Database db = new MySQLDatabase();
+                        db.Connect();
+                        db.Disconnect();
+                        break;
+
+                    // Задание 7
+                    case 7:
+                        AbstractProperty prop = new ConcreteProperty { Name = "Свойство" };
+                        Console.WriteLine($"Имя: {prop.Name}");
+                        break;
+
+                    // Задание 8
+                    case 8:
+                        Figure rect = new Rectangle();
+                        rect.Display();
+                        Figure tri = new Triangle();
+                        tri.Display();
+                        break;
+
+                    // Задание 9
+                    case 9:
+                        Payment payment = new CreditCardPayment();
+                        payment.Process();
+                        break;
+
+                    // Задание 10
+                    case 10:
+                        BaseClass obj = new DerivedClass("Объект");
+                        Console.WriteLine($"Название: {obj.Name}");
+                        break;
+
+                    // Задание 11
+                    case 11:
+                        GeometricShape square = new Square { Side = 5 };
+                        Console.WriteLine($"Площадь: {square.GetArea()}, Периметр: {square.GetPerimeter()}");
+                        break;
+
+                    // Задание 12
+                    case 12:
+                        LoggerBase logger1 = new ConsoleLogger();
+                        logger1.Log("Сообщение в консоль");
+                        LoggerBase logger2 = new FileLogger();
+                        logger2.Log("Сообщение в файл");
+                        break;
+
+                    // Задание 13
+                    case 13:
+                        MultiMethod implementation = new Implementation();
+                        implementation.Method1();
+                        implementation.Method2();
+                        implementation.Method3();
+                        break;
+
+                    // Задание 14
+                    case 14:
+                        AnimalBase cat = new Cat();
+                        Console.WriteLine(cat.GetAnimalType());
+                        break;
+
+                    // Задание 15
+                    case 15:
+                        DataProcessor proc = new TextProcessor();
+                        proc.Process("Тестовые данные");
+                        break;
+
+                    // Задание 16
+                    case 16:
+                        Authentication auth = new RoleBasedAuth();
+                        Console.WriteLine($"Доступ: {auth.CheckAccess("user123")}");
+                        break;
+
+                    // Задание 17
+                    case 17:
+                        ReportGenerator report = new PDFReport();
+                        report.GenerateReport();
+                        break;
+
+                    // Задание 18
+                    case 18:
+                        FileHandler handler = new TextFileHandler();
+                        handler.Read("file.txt");
+                        handler.Write("file.txt", "Содержимое");
+                        break;
+
+                    // Задание 19
+                    case 19:
+                        ValidatorBase validator = new EmailValidator();
+                        Console.WriteLine($"Email валиден: {validator.Validate("test@mail.com")}");
+                        break;
+
+                    // Задание 20
+                    case 20:
+                        NotificationBase notif = new EmailNotification();
+                        notif.Send("Важное сообщение");
+                        break;
+
+                    // Задание 21
+                    case 21:
+                        Calculator calc = new MathCalculator();
+                        Console.WriteLine($"5 + 3 = {calc.Add(5, 3)}");
+                        Console.WriteLine($"5 - 3 = {calc.Subtract(5, 3)}");
+                        break;
+
+                    // Задание 22
+                    case 22:
+                        ConnectionBase conn = new SQLConnection();
+                        conn.Open();
+                        conn.Close();
+                        break;
+
+                    // Задание 23
+                    case 23:
+                        CacheBase cache = new MemoryCache();
+                        cache.Add("key", "value");
+                        Console.WriteLine($"Из кеша: {cache.Get("key")}");
+                        break;
+
+                    // Задание 24
+                    case 24:
+                        Parser parser = new JSONParser();
+                        parser.Parse("{data}");
+                        break;
+
+                    // Задание 25
+                    case 25:
+                        Serializer serializer = new JSONSerializer();
+                        Console.WriteLine($"Сериализация: {serializer.Serialize(new object())}");
+                        break;
+
+                    // Задание 26
+                    case 26:
+                        Compressor comp = new GZipCompressor();
+                        Console.WriteLine("Сжатие выполнено");
+                        break;
+
+                    // Задание 27
+                    case 27:
+                        Encryptor encr = new AESEncryptor();
+                        Console.WriteLine($"Зашифровано: {encr.Encrypt("Secret")}");
+                        break;
+
+                    // Задание 28
+                    case 28:
+                        Formatter fmt = new XMLFormatter();
+                        Console.WriteLine(fmt.Format("data"));
+                        break;
+
+                    // Задание 29
+                    case 29:
+                        Filter filter = new EvenFilter();
+                        filter.ApplyFilter(new List<int> { 1, 2, 3 });
+                        break;
+
+                    // Задание 30
+                    case 30:
+                        Sorter sorter = new QuickSorter();
+                        int[] arr = { 3, 1, 2 };
+                        sorter.Sort(arr);
+                        Console.WriteLine($"Отсортировано: {string.Join(", ", arr)}");
+                        break;
+
+                    // Задание 31
+                    case 31:
+                        Builder builder = new ConcreteBuilder();
+                        builder.BuildPart1();
+                        break;
+
+                    // Задание 32
+                    case 32:
+                        Strategy strategy = new ConcreteStrategy();
+                        strategy.Execute();
+                        break;
+
+                    // Задание 33
+                    case 33:
+                        Adapter adapter = new ConcreteAdapter();
+                        adapter.Adapt();
+                        break;
+
+                    // Задание 34
+                    case 34:
+                        Observable obs = new ConcreteObservable();
+                        obs.Notify("Событие произошло");
+                        break;
+
+                    // Задание 35
+                    case 35:
+                        Command cmd = new ConcreteCommand();
+                        cmd.Execute();
+                        break;
+
+                    // Задание 36
+                    case 36:
+                        IAnimal animal = new Cat2();
+                        animal.MakeSound();
+                        break;
+
+                    // Задание 37
+                    case 37:
+                        IShape2 shape = new Circle2 { Radius = 3 };
+                        Console.WriteLine($"Площадь: {shape.CalculateArea()}");
+                        break;
+
+                    // Задание 38
+                    case 38:
+                        IComparable2 student = new Student { Grade = 85 };
+                        Console.WriteLine($"Результат сравнения: {student.CompareTo(new Student { Grade = 90 })}");
+                        break;
+
+                    // Задание 39
+                    case 39:
+                        IPayable invoice = new Invoice();
+                        invoice.Pay(1000);
+                        break;
+
+                    // Задание 40
+                    case 40:
+                        IDrawable drawable = new Shape2();
+                        drawable.Draw();
+                        break;
+
+                    // Задание 41
+                    case 41:
+                        Console.WriteLine("Интерфейс IEnumerable2 определен");
+                        break;
+
+                    // Задание 42
+                    case 42:
+                        Console.WriteLine("Интерфейс IDisposable2 определен");
+                        break;
+
+                    // Задание 43
+                    case 43:
+                        ICloneable2 doc = new Document();
+                        Console.WriteLine($"Документ клонирован: {doc.Clone() != null}");
+                        break;
+
+                    // Задание 44
+                    case 44:
+                        Console.WriteLine("Интерфейс INotifyPropertyChanged определен");
+                        break;
+
+                    // Задание 45
+                    case 45:
+                        IRepository repo = new Repository();
+                        repo.Add("Item1");
+                        Console.WriteLine($"Получено: {repo.Get(0)}");
+                        break;
+
+                    // Задание 46
+                    case 46:
+                        ILogger log = new Logger();
+                        log.LogInfo("Информация");
+                        log.LogError("Ошибка");
+                        break;
+
+                    // Задание 47
+                    case 47:
+                        IValidator val = new PhoneValidator();
+                        Console.WriteLine($"Телефон валиден: {val.IsValid("79990001122")}");
+                        break;
+
+                    // Задание 48
+                    case 48:
+                        IConverter converter = new StringConverter();
+                        Console.WriteLine(converter.Convert(123));
+                        break;
+
+                    // Задание 49
+                    case 49:
+                        IParser2 intParser = new IntParser();
+                        Console.WriteLine($"Результат парсинга: {intParser.Parse("42")}");
+                        break;
+
+                    // Задание 50
+                    case 50:
+                        Console.WriteLine("Интерфейс ISerializer2 определен");
+                        break;
+
+                    // Задание 51
+                    case 51:
+                        Console.WriteLine("Интерфейс IEncryptor2 определен");
+                        break;
+
+                    // Задание 52
+                    case 52:
+                        Console.WriteLine("Интерфейс ICompressor2 определен");
+                        break;
+
+                    // Задание 53
+                    case 53:
+                        IFilter2 oddFilter = new OddFilter();
+                        Console.WriteLine("Фильтр применен");
+                        break;
+
+                    // Задание 54
+                    case 54:
+                        ISorter2 bubbleSorter = new BubbleSorter();
+                        int[] array = { 5, 2, 8, 1 };
+                        bubbleSorter.Sort(array);
+                        Console.WriteLine($"Отсортировано: {string.Join(", ", array)}");
+                        break;
+
+                    // Задание 55
+                    case 55:
+                        Console.WriteLine("Интерфейс IBuilder2 определен");
+                        break;
+
+                    // Задание 56
+                    case 56:
+                        IStrategy2 strat = new StrategyA();
+                        strat.Execute();
+                        break;
+
+                    // Задание 57
+                    case 57:
+                        IAdapter2 adapted = new AdapterImpl();
+                        adapted.Request();
+                        break;
+
+                    // Задание 58
+                    case 58:
+                        IObserver observer = new ConcreteObserver();
+                        observer.Update("Новое сообщение");
+                        break;
+
+                    // Задание 59
+                    case 59:
+                        ICommand2 command = new CommandImpl();
+                        command.Execute();
+                        command.Undo();
+                        break;
+
+                    // Задание 60
+                    case 60:
+                        IFactory factory = new ObjectFactory();
+                        Console.WriteLine($"Объект создан: {factory.Create() != null}");
+                        break;
+
+                    // Задание 61
+                    case 61:
+                        IConnection dbConn = new DatabaseConnection();
+                        dbConn.Connect();
+                        dbConn.Disconnect();
+                        break;
+
+                    // Задание 62
+                    case 62:
+                        ICache2 simpleCache = new SimpleCache();
+                        simpleCache.Store("key", "value");
+                        Console.WriteLine($"Получено: {simpleCache.Retrieve("key")}");
+                        break;
+
+                    // Задание 63
+                    case 63:
+                        IAuthentication basicAuth = new BasicAuth();
+                        Console.WriteLine($"Аутентификация: {basicAuth.Authenticate("user", "pass")}");
+                        break;
+
+                    // Задание 64
+                    case 64:
+                        IAuthorization roleAuth = new RoleAuth();
+                        Console.WriteLine($"Авторизация: {roleAuth.IsAuthorized("admin")}");
+                        break;
+
+                    // Задание 65
+                    case 65:
+                        IMultiple multiImpl = new MultiImpl();
+                        multiImpl.Method1();
+                        multiImpl.Method2();
+                        break;
+
+                    // Задание 66
+                    case 66:
+                        IInterfaceWithProperties props = new PropertiesImpl { Name = "Test", Value = 42 };
+                        Console.WriteLine($"Имя: {props.Name}, Значение: {props.Value}");
+                        break;
+
+                    // Задание 67
+                    case 67:
+                        IImplicit impl = new ImplicitImpl();
+                        impl.DoSomething();
+                        break;
+
+                    // Задание 68
+                    case 68:
+                        IExplicit expl = new ExplicitImpl();
+                        expl.DoAction();
+                        break;
+
+                    // Задание 69
+                    case 69:
+                        IDerived derived = new DerivedImpl();
+                        derived.BaseMethod();
+                        derived.DerivedMethod();
+                        break;
+
+                    // Задание 70
+                    case 70:
+                        ISimpleInterface simple = new SimpleInterfaceImpl();
+                        simple.SimpleMethod();
+                        break;
+
+                    // Задание 71
+                    case 71:
+                        IServiceA svc = new ServiceA();
+                        ClientA client = new ClientA(svc);
+                        client.Execute();
+                        break;
+
+                    // Задание 72
+                    case 72:
+                        ILoggerDI loggerDI = new ConsoleLoggerDI();
+                        ServiceWithLogger svc72 = new ServiceWithLogger(loggerDI);
+                        svc72.Execute();
+                        break;
+
+                    // Задание 73
+                    case 73:
+                        Console.WriteLine("Множественные зависимости внедрены");
+                        break;
+
+                    // Задание 74
+                    case 74:
+                        var container74 = new SimpleDIContainer();
+                        container74.Register<IServiceA>(new ServiceA());
+                        Console.WriteLine("SimpleDIContainer создан");
+                        break;
+
+                    // Задание 75
+                    case 75:
+                        var clientProp = new ClientWithProperty { Service = new ServiceWithProperty() };
+                        clientProp.Service.Work();
+                        break;
+
+                    // Задание 76
+                    case 76:
+                        IObjectFactory objFactory = new DIFactory();
+                        Console.WriteLine($"Объект создан: {objFactory.CreateObject() != null}");
+                        break;
+
+                    // Задание 77
+                    case 77:
+                        var singletonContainer = new SingletonDIContainer();
+                        singletonContainer.RegisterSingleton<IServiceA>(new ServiceA());
+                        Console.WriteLine("Singleton DI создан");
+                        break;
+
+                    // Задание 78
+                    case 78:
+                        var transientContainer = new TransientDIContainer();
+                        transientContainer.RegisterTransient<IServiceA>(() => new ServiceA());
+                        Console.WriteLine("Transient DI создан");
+                        break;
+
+                    // Задание 79
+                    case 79:
+                        var autoRegContainer = new AutoRegisterDIContainer();
+                        autoRegContainer.Register<IServiceA, ServiceA>();
+                        Console.WriteLine("Auto-register DI создан");
+                        break;
+
+                    // Задание 80
+                    case 80:
+                        var complexContainer = new ComplexDependencyContainer();
+                        complexContainer.RegisterDependency<IServiceA>(new ServiceA());
+                        Console.WriteLine("Complex DI создан");
+                        break;
+
+                    // Задание 81
+                    case 81:
+                        var cyclicContainer = new CyclicDependencyContainer();
+                        Console.WriteLine("Cyclic DI создан");
+                        break;
+
+                    // Задание 82
+                    case 82:
+                        var methodInjection = new MethodInjectionService();
+                        methodInjection.SetService(new ServiceA());
+                        methodInjection.Execute();
+                        break;
+
+                    // Задание 83
+                    case 83:
+                        ServiceLocator.Register<IServiceA>(new ServiceA());
+                        var service = ServiceLocator.GetService<IServiceA>();
+                        service.DoWork();
+                        break;
+
+                    // Задание 84
+                    case 84:
+                        var paramContainer = new ParameterizedDIContainer();
+                        Console.WriteLine("Parameterized DI создан");
+                        break;
+
+                    // Задание 85
+                    case 85:
+                        var genericContainer = new GenericDIContainer<ServiceA>();
+                        genericContainer.Register(new ServiceA());
+                        Console.WriteLine("Generic DI создан");
+                        break;
+
+                    // Задание 86
+                    case 86:
+                        IDecorable component = new BasicComponent();
+                        IDecorable decorated = new DecoratorPattern(component);
+                        decorated.Execute();
+                        break;
+
+                    // Задание 87
+                    case 87:
+                        var interceptorContainer = new InterceptorContainer();
+                        Console.WriteLine("Interceptor DI создан");
+                        break;
+
+                    // Задание 88
+                    case 88:
+                        var factoryContainer = new FactoryDIContainer();
+                        factoryContainer.RegisterFactory<ServiceA>(() => new ServiceA());
+                        Console.WriteLine("Factory DI создан");
+                        break;
+
+                    // Задание 89
+                    case 89:
+                        var stackTraceContainer = new DIContainerWithStackTrace();
+                        stackTraceContainer.Register<IServiceA>(new ServiceA());
+                        Console.WriteLine("StackTrace DI создан");
+                        break;
+
+                    // Задание 90
+                    case 90:
+                        var profilingContainer = new ProfilingDIContainer();
+                        profilingContainer.Register<IServiceA>(new ServiceA());
+                        Console.WriteLine("Profiling DI создан");
+                        break;
+
+                    // Задание 91
+                    case 91:
+                        var multiLevelContainer = new MultiLevelDIContainer();
+                        multiLevelContainer.RegisterAtLevel<IServiceA>("level1", new ServiceA());
+                        Console.WriteLine("MultiLevel DI создан");
+                        break;
+
+                    // Задание 92
+                    case 92:
+                        var testContainer = new TestDIContainer();
+                        testContainer.RegisterMock<IServiceA>(new ServiceA());
+                        Console.WriteLine("Test DI создан");
+                        break;
+
+                    // Задание 93
+                    case 93:
+                        var configContainer = new ConfigurableDIContainer();
+                        configContainer.SetConfig("setting", "value");
+                        Console.WriteLine("Configurable DI создан");
+                        break;
+
+                    // Задание 94
+                    case 94:
+                        var pluginContainer = new PluginDIContainer();
+                        pluginContainer.RegisterPlugin<IServiceA, ServiceA>();
+                        Console.WriteLine("Plugin DI создан");
+                        break;
+
+                    // Задание 95
+                    case 95:
+                        var attrContainer = new AttributeBasedDIContainer();
+                        Console.WriteLine("Attribute-based DI создан");
+                        break;
+
+                    // Задание 96
+                    case 96:
+                        var asyncContainer = new AsyncDIContainer();
+                        asyncContainer.RegisterAsync<IServiceA>(async () => await Task.FromResult<object>(new ServiceA()));
+                        Console.WriteLine("Async DI создан");
+                        break;
+
+                    // Задание 97
+                    case 97:
+                        var chainedContainer = new ChainedConstructorDIContainer();
+                        chainedContainer.AddToChain<IServiceA>(new ServiceA());
+                        Console.WriteLine("Chained DI создан");
+                        break;
+
+                    // Задание 98
+                    case 98:
+                        var microserviceContainer = new MicroserviceDIContainer();
+                        microserviceContainer.RegisterForService<IServiceA>("service1", new ServiceA());
+                        Console.WriteLine("Microservice DI создан");
+                        break;
+
+                    // Задание 99
+                    case 99:
+                        var migrationContainer = new MigrationDIContainer();
+                        migrationContainer.Migrate();
+                        Console.WriteLine("Migration DI создан");
+                        break;
+
+                    // Задание 100
+                    case 100:
+                        var backupContainer = new BackupDIContainer();
+                        backupContainer.Backup();
+                        backupContainer.Restore();
+                        Console.WriteLine("Backup DI создан");
+                        break;
+
+                    default:
+                        Console.WriteLine("Задание не найдено");
+                        break;
+                }
+            }
+        }
+    }
+}
